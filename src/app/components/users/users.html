@@ -1,0 +1,8 @@
+<h1>Users List</h1>
+<p>This component is client-side rendered.</p>
+
+<ul>
+  @for (user of users; track user.id) {
+    <li>{{ user.name }}</li>
+  }
+</ul>
