@@ -1,2 +1,28 @@
-<h1>Welcome to the Home Page</h1>
-<p>This component is server-side rendered for optimal performance.</p>
+<div [class.hydrated]="isHydrated">
+  <h1>Welcome to the Home Page</h1>
+  
+  <div class="hydration-demo">
+    <h2>Hydration Demonstration</h2>
+    
+    <div class="info-box">
+      <h3>Server-Side Rendered Content</h3>
+      <p>This timestamp was captured during SSR: {{ serverTime }}</p>
+      <p class="note">This time won't change because it was rendered on the server.</p>
+    </div>
+
+    <div class="info-box">
+      <h3>Client-Side Hydration Status</h3>
+      <p>Component Status: <span [class.active]="isHydrated">{{ isHydrated ? 'Hydrated' : 'Not Hydrated' }}</span></p>
+      <p class="note">This status updates when the component is hydrated in the browser.</p>
+    </div>
+
+    <div class="info-box">
+      <h3>Interactive Content (After Hydration)</h3>
+      <p>Click Count: {{ clickCount }}</p>
+      <button (click)="incrementCount()" [disabled]="!isHydrated">
+        {{ isHydrated ? 'Click me!' : 'Waiting for hydration...' }}
+      </button>
+      <p class="note">The button becomes interactive only after hydration.</p>
+    </div>
+  </div>
+</div>

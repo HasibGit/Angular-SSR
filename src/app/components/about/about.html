@@ -1,2 +1,27 @@
-<h1>About Us</h1>
-<p>This is a pre-rendered component that loads instantly.</p>
+<div [class.hydrated]="isHydrated">
+  <h1>About Us</h1>
+  
+  <div class="hydration-demo">
+    <h2>Pre-rendering vs Hydration</h2>
+    
+    <div class="info-box">
+      <h3>Pre-rendered Content</h3>
+      <p>This page was pre-rendered at build time: {{ buildTime }}</p>
+      <p class="note">This timestamp is frozen at build time and will be the same for all users.</p>
+    </div>
+
+    <div class="info-box">
+      <h3>Live Content (After Hydration)</h3>
+      <p>Current Time: {{ currentTime }}</p>
+      <p class="note">This time updates every second, but only after hydration is complete.</p>
+    </div>
+
+    <div class="info-box">
+      <h3>How Pre-rendering Works</h3>
+      <p>1. Page is rendered at build time</p>
+      <p>2. Static HTML is served instantly</p>
+      <p>3. Page hydrates when JavaScript loads</p>
+      <p>4. Interactive features become available</p>
+    </div>
+  </div>
+</div>
