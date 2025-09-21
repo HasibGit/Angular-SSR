@@ -14,11 +14,19 @@ export class HomeComponent implements OnInit {
   serverTime: string;
 
   constructor() {
+    console.log('Constructor running...', {
+      environment: typeof window === 'undefined' ? 'server' : 'browser',
+      time: new Date().toLocaleTimeString()
+    });
     // This timestamp will be captured during SSR
     this.serverTime = new Date().toLocaleTimeString();
   }
 
   ngOnInit() {
+    console.log('ngOnInit running...', {
+      environment: 'browser', // ngOnInit only runs in the browser
+      time: new Date().toLocaleTimeString()
+    });
     // This will run during client-side hydration
     this.isHydrated = true;
   }
